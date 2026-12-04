@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대저 모닥불 클럽 초대장</title>
+<meta name="description" content="12월 21일, 대저 생태캠핑장에서 함께해요">
+<!-- 카톡 썸네일/제목(og 태그)은 웹에 올릴 때 설정 예정 -->
+<style>
+  @font-face{
+    font-family:'ShillaCulture';
+    src:url("fonts/Shilla_Culture(B).ttf") format("truetype");
+    font-weight:700;
+    font-style:normal;
+    font-display:swap;
+  }
+
+  :root{
+    --navy:#0B131E;
+    --orange:#FF6B2B;
+    --cream:#F3EBDD;
+    --gray:#B9BFC9;
+    --sec-pad:76px;              /* 섹션 위·아래 여백 */
+    --sans:'Pretendard Variable','Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --title:'ShillaCulture',var(--sans);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:#05090f;
+    color:var(--cream);
+    font-family:var(--sans);
+    font-weight:500;
+    line-height:1.7;
+    -webkit-text-size-adjust:100%;
+    word-break:keep-all;
+  }
+  .page{max-width:480px;margin:0 auto;background:var(--navy);min-height:100vh;overflow:hidden}
+
+  /* ================= Section 1 : Hero ================= */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:172px 28px 36px;text-align:center;
+    background-color:#050a15;
+    background-image:linear-gradient(180deg,rgba(5,10,21,.35),rgba(5,10,21,.68)),url("img/hero.jpg");
+    background-position:center;
+    background-size:cover;
+    background-repeat:no-repeat;
+  }
+  .hero .txt,.hero .scroll{position:relative;z-index:2}
+  .eyebrow{--reveal-delay:0s;font-size:12px;letter-spacing:.35em;color:#c7cedb;font-weight:500}
+  .title{
+    font-family:var(--title);font-weight:700;
+    font-size:clamp(28px,9vw,42px);line-height:1.15;margin-top:37px;color:#fff;
+    white-space:nowrap;
+    --reveal-delay:.35s;
+    text-shadow:0 2px 18px rgba(0,0,0,.55);
+  }
+  .title .accent{color:var(--orange)}
+  .invite{
+    margin:50px auto 0;max-width:340px;font-size:15px;color:#F3EBDD;font-weight:500;
+    --reveal-delay:.7s;
+    text-shadow:0 1px 10px rgba(0,0,0,.6);
+  }
+  .invite b{font-weight:500;color:#fff}
+  .hero .scroll{font-size:11px;letter-spacing:.3em;color:#cfd5e0;text-shadow:0 1px 8px rgba(0,0,0,.8);animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(6px);opacity:.6}}
+
+  /* ================= 공통 섹션 ================= */
+  .sec{padding:var(--sec-pad) 24px}
+  .sec .label{font-size:11px;letter-spacing:.35em;color:var(--accent);text-align:center;font-weight:500}
+  .sec h2{font-size:26px;text-align:center;margin:8px 0 30px;font-weight:500;color:var(--head);letter-spacing:-.01em}
+
+  /* ================= Section 2 : 모임 안내 (크림) ================= */
+  .sec-info{
+    background:#F3EBDD;
+    --accent:#B23A0A; --head:#1A1410; --fg:#2A2118; --muted:#5E544A; --line:rgba(26,20,16,.13);
+    color:var(--fg);
+  }
+  .card{
+    background:#fff;border:1px solid rgba(26,20,16,.08);border-radius:20px;
+    padding:6px 20px;box-shadow:0 12px 32px rgba(120,86,40,.14);
+  }
+  .row{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .tag{
+    flex:0 0 64px;height:28px;line-height:28px;text-align:center;
+    background:#0B131E;color:#fff;font-size:12px;font-weight:500;border-radius:999px;
+  }
+  .val{flex:1;font-size:15px;color:var(--fg)}
+  .val strong{color:#0B131E;font-weight:500}
+  .val .sub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .heater{
+    margin:22px auto 0;max-width:340px;text-align:center;
+    background:rgba(178,58,10,.1);border:1px solid rgba(178,58,10,.22);
+    color:#7A2A08;font-size:13.5px;font-weight:500;line-height:1.6;
+    padding:12px 16px;border-radius:14px;
+  }
+
+  /* ================= Section 3 : 바비큐 코스 (딥 네이비) ================= */
+  .sec-menu{
+    background:#101C30;
+    --accent:#FF8A4C; --head:#fff; --fg:#E9E2D4; --muted:#BFC7D4; --line:rgba(255,255,255,.16);
+    color:var(--fg);
+  }
+  .sec-menu h2{font-size:32px}
+  .group{margin-bottom:14px}
+  .gtitle{
+    display:flex;align-items:center;gap:14px;margin:6px 0 22px;
+    font-size:19px;font-weight:500;color:#fff;
+  }
+  .gtitle::before,.gtitle::after{content:"";flex:1;height:1px;background:var(--line)}
+  .gtitle span{text-align:center;line-height:1.3}
+  .gtitle small{display:block;font-size:10px;font-weight:500;letter-spacing:.35em;color:var(--accent);margin-bottom:2px}
+  .course{list-style:none;counter-reset:c}
+  .course li{counter-increment:c;position:relative;padding:0 0 26px 52px}
+  .course li::before{
+    content:counter(c);position:absolute;left:0;top:0;
+    width:34px;height:34px;border-radius:50%;
+    border:1.5px solid var(--accent);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-weight:500;font-size:15px;
+  }
+  .course li::after{content:"";position:absolute;left:16.5px;top:40px;bottom:6px;width:1px;background:var(--line)}
+  .course li:last-child::after{display:none}
+  .course h3{font-size:16px;font-weight:500;color:#fff}
+  .course p{font-size:13.5px;color:var(--muted);margin-top:2px}
+  .note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px}
+
+  /* ================= Section 4 : 지난 캠핑의 기록 (테라코타) ================= */
+  .sec-archive{
+    background:linear-gradient(180deg,#B4431B 0%,#8E2F12 100%);
+    --accent:#FFD9B8; --head:#fff; --fg:#FFF3E6;
+    color:var(--fg);
+    padding-left:0;padding-right:0;
+  }
+  .carousel{
+    --sw:min(82vw,394px);
+    display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:0 calc((100% - var(--sw))/2);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .carousel::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 var(--sw);scroll-snap-align:center}
+  .photo{
+    aspect-ratio:4/5;border-radius:18px;
+    background:linear-gradient(160deg,rgba(0,0,0,.18),rgba(0,0,0,.34));
+    display:flex;align-items:center;justify-content:center;
+    color:#FFE7D2;font-size:13px;overflow:hidden;
+  }
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .dots{display:flex;justify-content:center;gap:7px;margin-top:18px}
+  .dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:.2s}
+  .dots span.on{background:#fff;width:18px;border-radius:4px}
+
+  /* ================= Section 5 : 푸터 (다크 브라운) ================= */
+  footer{
+    padding:var(--sec-pad) 24px calc(var(--sec-pad) + env(safe-area-inset-bottom));
+    text-align:center;background:#140E0A;
+  }
+  footer .closing{font-size:18px;font-weight:500;color:#fff;line-height:1.6}
+  footer .ask{margin-top:28px;font-size:14px;color:#CFC5B9}
+  footer .tel{margin-top:4px;font-size:19px;color:#F3EBDD;letter-spacing:.03em;font-weight:500}
+  footer .tel b{color:#FF8A4C;font-weight:500}
+  footer .fine{margin-top:32px;font-size:11px;letter-spacing:.25em;color:#8A7F74}
+
+  /* ================= 스크롤 등장 효과 ================= */
+  .reveal{opacity:0;transform:translateY(28px);
+    transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);
+    transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+  html.js .hero .eyebrow,html.js .hero .title,html.js .hero .invite{
+    transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);
+    transition-delay:var(--reveal-delay,0s);
+  }
+  html.js:not(.hero-visible) .hero .eyebrow,
+  html.js:not(.hero-visible) .hero .title,
+  html.js:not(.hero-visible) .hero .invite{opacity:0;transform:translateY(28px)}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .hero .scroll{animation:none}
+    html.js:not(.hero-visible) .hero .eyebrow,
+    html.js:not(.hero-visible) .hero .title,
+    html.js:not(.hero-visible) .hero .invite{opacity:1;transform:none;transition:none}
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== Section 1 : 히어로 ===== -->
+  <header class="hero">
+    <div class="txt">
+      <p class="eyebrow">YEAR-END CAMPING NIGHT</p>
+      <h1 class="title">대저 <span class="accent">모닥불</span> 클럽</h1>
+      <p class="invite">
+        한 해를 마무리하는 12월,<br>
+        <b>모닥불 앞에 둘러앉아</b><br>
+        맛있는 음식 나누고 불도 쬐며<br>
+        소소하고 따뜻한 하루를 보내려 합니다.<br>
+        편한 마음으로 오세요.
+      </p>
+    </div>
+    <p class="scroll">SCROLL DOWN ↓</p>
+  </header>
+
+  <!-- ===== Section 2 : 모임 안내 ===== -->
+  <section class="sec sec-info" id="info">
+    <p class="label">INFORMATION</p>
+    <h2>모임 안내</h2>
+    <div class="card">
+      <div class="row">
+        <span class="tag">일시</span>
+        <div class="val"><strong>2026년 12월 21일 (월)</strong> 16:00 ~<span class="sub">당일 일정 · 숙박 없음</span></div>
+      </div>
+      <div class="row">
+        <span class="tag">장소</span>
+        <div class="val"><strong>대저 생태캠핑장</strong><span class="sub">부산광역시 강서구 체육공원로6번길 184</span></div>
+      </div>
+      <div class="row">
+        <span class="tag">인원</span>
+        <div class="val"><strong>6~8명</strong> · 선착순 마감</div>
+      </div>
+      <div class="row">
+        <span class="tag">복장</span>
+        <div class="val">꾸민 옷보다 <strong>따뜻하고 편한 옷</strong>으로 오세요.<span class="sub">연기 냄새가 배거나 불똥이 튈 수 있어요. 추위를 많이 타신다면 담요를 하나 챙겨오면 좋아요.</span></div>
+      </div>
+      <div class="row">
+        <span class="tag">참가비</span>
+        <div class="val"><strong>선입금 2만원</strong><span class="sub">캠핑이 끝난 뒤 나머지 장보기 비용과 사이트 사용료를 합산해 인원수대로 나눠 정산해요.</span></div>
+      </div>
+    </div>
+    <p class="heater">🔥 텐트 안에 난로를 켜고 따뜻하게 실내에서 식사해요🔥<br> 함께 나누고 싶은 음식, 주류는 언제나 환영!</p>
+  </section>
+
+  <!-- ===== (시간표 자리: 시간표를 받으면 여기에 추가) ===== -->
+
+  <!-- ===== Section 3 : 바비큐 코스 ===== -->
+  <section class="sec sec-menu" id="menu">
+    <p class="label">MENU</p>
+    <h2>바비큐 코스 안내</h2>
+
+    <div class="group">
+      <h3 class="gtitle"><span><small>APPETIZER</small>전 채</span></h3>
+      <ol class="course">
+        <li>
+          <h3>숙성 초리조 &amp; 치즈 한 접시</h3>
+          <p>크래커, 치즈, 올리브와 함께 가볍게 여는 첫 한 입</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="group">
+      <h3 class="gtitle"><span><small>MAIN</small>메 인</span></h3>
+      <ol class="course" style="counter-reset:c 1">
+        <li>
+          <h3>직화 통목살 &amp; 쌈무, 흰쌀밥</h3>
+          <p>겉바속촉 두툼한 목살에 새콤한 쌈무와 갓 지은 밥</p>
+        </li>
+        <li>
+          <h3>숯불 짝갈비 &amp; 소시지</h3>
+          <p>구운 대파·버섯을 곁들인 불향 가득한 2차 메인</p>
+        </li>
+        <li>
+          <h3>스지 어묵탕</h3>
+          <p>청양고추로 칼칼하게, 속을 따뜻하게 데워주는 국물</p>
+        </li>
+        <li>
+          <h3>허브솔트 닭목살 &amp; 유자폰즈</h3>
+          <p>쫄깃한 닭목살에 상큼한 유자폰즈를 살짝</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="group">
+      <h3 class="gtitle"><span><small>DESSERT</small>후 식</span></h3>
+      <ol class="course" style="counter-reset:c 5">
+        <li>
+          <h3>군고구마 &amp; 구운 마시멜로</h3>
+          <p>잔불에 천천히 익힌 달콤한 마무리</p>
+        </li>
+      </ol>
+    </div>
+
+    <p class="note">※ 코스 순서는 현장 상황에 따라 달라질 수 있어요.</p>
+  </section>
+
+  <!-- ===== Section 4 : 지난 캠핑 아카이브 ===== -->
+  <section class="sec sec-archive" id="archive">
+    <p class="label">ARCHIVE</p>
+    <h2>지난 캠핑의 기록</h2>
+    <div class="carousel" id="carousel">
+      <div class="slide"><div class="photo"><img src="img/photo1.jpg" alt="지난 캠핑 사진 1"></div></div>
+      <div class="slide"><div class="photo"><img src="img/photo2.jpg" alt="지난 캠핑 사진 2"></div></div>
+      <div class="slide"><div class="photo"><img src="img/photo3.jpg" alt="지난 캠핑 사진 3"></div></div>
+      <div class="slide"><div class="photo"><img src="img/image4.jpg" alt="지난 캠핑 사진 4"></div></div>
+      <div class="slide"><div class="photo"><img src="img/image5.jpg" alt="지난 캠핑 사진 5"></div></div>
+      <div class="slide"><div class="photo"><img src="img/image6.jpg" alt="지난 캠핑 사진 6"></div></div>
+      <div class="slide"><div class="photo"><img src="img/image7.jpg" alt="지난 캠핑 사진 7"></div></div>
+      <div class="slide"><div class="photo"><img src="img/image8.jpg" alt="지난 캠핑 사진 8"></div></div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- ===== Section 5 : 푸터 ===== -->
+  <footer>
+    <p class="closing">올겨울 마지막 모닥불,<br>같이 쬐러 오세요.</p>
+    <p class="ask">참석 여부와 문의는 아래로 연락 주세요</p>
+    <p class="tel">문의 : 김두현 <b>010 4723 7851</b></p>
+    <p class="fine">DAEJEO BONFIRE CLUB</p>
+  </footer>
+
+</div>
+
+<script>
+  // ---------- 히어로 문구: 스크롤 방향에 따라 표시 ----------
+  (function(){
+    var root=document.documentElement;
+    var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var previousY=window.scrollY;
+    function onScroll(){
+      var currentY=window.scrollY;
+      if(currentY>previousY) root.classList.add('hero-visible');
+      else if(currentY<previousY) root.classList.remove('hero-visible');
+      previousY=currentY;
+    }
+    if(reduce||previousY>0) root.classList.add('hero-visible');
+    if(!reduce) window.addEventListener('scroll',onScroll,{passive:true});
+  })();
+
+  // ---------- 스크롤 등장 효과 (안내 섹션) ----------
+  (function(){
+    var targets=document.querySelectorAll('#info .label, #info h2, #info .card .row, #info .heater');
+    if(!('IntersectionObserver' in window)) return;
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+      });
+    },{threshold:.25,rootMargin:'0px 0px -6% 0px'});
+    var rowIdx=0;
+    targets.forEach(function(el){
+      el.classList.add('reveal');
+      if(el.classList.contains('row')){el.style.setProperty('--d',(rowIdx*0.08)+'s');rowIdx++}
+      io.observe(el);
+    });
+  })();
+
+  // ---------- 지난 캠핑 기록: 1초마다 자동 슬라이드 ----------
+  (function(){
+    var INTERVAL=1000;                     // 슬라이드 간격(ms)
+    var car=document.getElementById('carousel');
+    var dotsEl=document.getElementById('dots');
+    var orig=[].slice.call(car.querySelectorAll('.slide'));
+    var n=orig.length;
+    if(!n) return;
+
+    // 끊김 없는 반복을 위해 처음 사진들을 뒤에 한 벌 더 붙임
+    orig.forEach(function(s){
+      var c=s.cloneNode(true);
+      c.setAttribute('aria-hidden','true');
+      car.appendChild(c);
+    });
+    var slides=[].slice.call(car.querySelectorAll('.slide'));
+    for(var i=0;i<n;i++) dotsEl.appendChild(document.createElement('span'));
+    var ds=[].slice.call(dotsEl.querySelectorAll('span'));
+
+    var idx=0, paused=false, visible=false, resumeT=null;
+    var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function posOf(i){var s=slides[i];return s.offsetLeft-(car.clientWidth-s.offsetWidth)/2}
+    function mark(i){ds.forEach(function(d,k){d.classList.toggle('on',k===i%n)})}
+    function go(i,smooth){car.scrollTo({left:posOf(i),behavior:smooth?'smooth':'auto'})}
+    function nearest(){
+      var c=car.scrollLeft+car.clientWidth/2,best=0,bd=1e9;
+      slides.forEach(function(s,i){var d=Math.abs(s.offsetLeft+s.offsetWidth/2-c);if(d<bd){bd=d;best=i}});
+      return best;
+    }
+
+    function tick(){
+      if(paused||!visible) return;
+      idx++;
+      mark(idx);
+      go(idx,true);
+      if(idx>=n){                          // 복제본(=첫 사진)에 닿으면 몰래 처음으로 되돌림
+        setTimeout(function(){
+          if(paused) return;
+          idx=0;
+          car.style.scrollSnapType='none';
+          go(0,false);
+          setTimeout(function(){car.style.scrollSnapType=''},30);
+        },380);
+      }
+    }
+
+    car.addEventListener('scroll',function(){mark(nearest())},{passive:true});
+
+    // 손으로 넘기는 동안은 멈췄다가 3초 뒤 다시 재생
+    function hold(){paused=true;clearTimeout(resumeT)}
+    function release(){
+      clearTimeout(resumeT);
+      resumeT=setTimeout(function(){
+        var k=nearest();
+        if(k>=n){k-=n;car.style.scrollSnapType='none';go(k,false);setTimeout(function(){car.style.scrollSnapType=''},30)}
+        idx=k;paused=false;
+      },3000);
+    }
+    car.addEventListener('pointerdown',hold);
+    car.addEventListener('touchstart',hold,{passive:true});
+    ['pointerup','pointercancel','touchend','touchcancel'].forEach(function(ev){car.addEventListener(ev,release,{passive:true})});
+
+    // 화면에 보일 때만 재생
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:.35}).observe(car);
+    }else{visible=true}
+
+    mark(0);
+    if(!reduce) setInterval(tick,INTERVAL);
+  })();
+</script>
+</body>
+</html>
